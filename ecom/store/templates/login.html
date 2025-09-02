@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Header-->
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">Login</h1>
+            <p class="lead fw-normal text-white-50 mb-0">Log In To Your Account...</p>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-8 login-box">
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <input type="text" class="form-control" name="username" placeholder="Enter Your Username">
+                </div>
+                <div class="mb-3">
+                    <input type="password" class="form-control" name="password" placeholder="Enter Your Password">
+                </div>
+                <button type="submit" class="btn btn-secondary w-100">Login</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+  .login-box {
+    max-width: 450px;
+    margin: 60px auto;
+    padding: 30px;
+    border: 1px solid rgba(0, 0, 0, 0.1); /* light outline */
+    border-radius: 10px; /* smooth edges */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* subtle shadow */
+    background: #fff; /* neutral background, keeps button color intact */
+}
+
+</style>
+
+{% endblock %}
